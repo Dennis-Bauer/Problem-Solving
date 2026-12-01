@@ -14,8 +14,12 @@ function giveResultAsOneNumber(result: { id1: number; id2: number; id3: number }
 	return result.id1 * result.id2 * result.id3;
 }
 
+const toFewElements = new Error("The id-list needs contain at least 3 elements!");
+
 /* Part One */
 function getThe3MostCommonIds(ids: number[]): { id1: number; id2: number; id3: number } {
+	if (ids.length < 3) throw toFewElements;
+
 	const sortedMapArray = Array.from(getFrequencyMapSortedDesc(ids).entries());
 
 	return { id1: sortedMapArray[0][0], id2: sortedMapArray[1][0], id3: sortedMapArray[2][0] };
@@ -23,6 +27,8 @@ function getThe3MostCommonIds(ids: number[]): { id1: number; id2: number; id3: n
 
 /* Part Two*/
 function getThe3MostUncommonIds(ids: number[]): { id1: number; id2: number; id3: number } {
+	if (ids.length < 3) throw toFewElements;
+
 	const sortedMapArray = Array.from(getFrequencyMapSortedDesc(ids).entries());
 
 	return { id1: sortedMapArray.at(-1)![0], id2: sortedMapArray.at(-2)![0], id3: sortedMapArray.at(-3)![0] };
