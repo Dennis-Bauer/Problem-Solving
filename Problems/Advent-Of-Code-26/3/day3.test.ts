@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import input from "./input";
-import { countSquares } from "./solver";
+import { countAllSquares, countSquares } from "./solver";
 
 export const dayThree = () =>
 	describe("Day 3", () => {
@@ -99,6 +99,91 @@ export const dayThree = () =>
 
 			it("should count squares that share corners", () => {
 				expect(countSquares(["#.#.#", ".....", "#.#.#"])).toEqual(2);
+			});
+		});
+
+		describe("Part Two", () => {
+			it("should count squares that are rotated", () => {
+				const inp = ["..#....", "....#..", ".#....#", "...#...", "#....#.", "..#....", "....#.."];
+				expect(countAllSquares(inp)).toEqual(6);
+			});
+
+			it("should count a single rotated square", () => {
+				const inp = [".#...", "....#", ".....", "#....", "...#."];
+				expect(countAllSquares(inp)).toEqual(1);
+			});
+
+			it("should count rotated and straight squares in a grid with many other marked fields", () => {
+				const inp = ["#.###", ".##.#", "##.##", ".#.#.", ".##.#"];
+				expect(countAllSquares(inp)).toEqual(5);
+			});
+
+			it("should return the correct number of squares for the tasks input", () => {
+				expect(countAllSquares(input)).toEqual(1413);
+			});
+		});
+
+		describe("Part Two - edge cases", () => {
+			it("should return 0 for an empty grid", () => {
+				expect(countAllSquares([])).toEqual(0);
+			});
+
+			it("should return 0 for a grid with a single marked field", () => {
+				expect(countAllSquares(["...", ".#.", "..."])).toEqual(0);
+			});
+
+			it("should still count straight squares", () => {
+				expect(countAllSquares(["##", "##"])).toEqual(1);
+			});
+
+			it("should count a diamond", () => {
+				expect(countAllSquares([".#.", "#.#", ".#."])).toEqual(1);
+			});
+
+			it("should count a square that is rotated by a not 45 degrees angle", () => {
+				expect(countAllSquares([".#..", "...#", "#...", "..#."])).toEqual(1);
+			});
+
+			it("should count a square that is rotated in the other direction", () => {
+				expect(countAllSquares(["..#.", "#...", "...#", ".#.."])).toEqual(1);
+			});
+
+			it("should not count a shape with only three corners", () => {
+				expect(countAllSquares([".#.", "#.#", "..."])).toEqual(0);
+			});
+
+			it("should count the outer square and the inner diamond of a hollow 3x3 grid", () => {
+				expect(countAllSquares(["###", "#.#", "###"])).toEqual(2);
+			});
+
+			it("should count the diamond additionally to the 5 straight squares in a filled 3x3 grid", () => {
+				expect(countAllSquares(["###", "###", "###"])).toEqual(6);
+			});
+
+			it("should count rotated squares in a filled 4x4 grid", () => {
+				expect(countAllSquares(["####", "####", "####", "####"])).toEqual(20);
+			});
+
+			it("should count rotated squares in a filled 5x5 grid", () => {
+				expect(countAllSquares(["#####", "#####", "#####", "#####", "#####"])).toEqual(50);
+			});
+
+			it("should count the diamond additionally to the straight squares in a regular pattern", () => {
+				expect(countAllSquares(["#.#.#", ".....", "#.#.#", ".....", "#.#.#"])).toEqual(6);
+			});
+
+			it("should count squares in a grid that is wider than high", () => {
+				expect(countAllSquares(["###", "###"])).toEqual(2);
+			});
+
+			it("should count squares in a grid that is higher than wide", () => {
+				expect(countAllSquares(["##", "##", "##"])).toEqual(2);
+			});
+
+			it("should never find fewer squares than part one", () => {
+				[["#...#", ".....", ".....", ".....", "#...#"], [".##..", ".##.#", ".....", "#.##.", "..##."], input].forEach((inp) => {
+					expect(countAllSquares(inp)).toBeGreaterThanOrEqual(countSquares(inp));
+				});
 			});
 		});
 	});
