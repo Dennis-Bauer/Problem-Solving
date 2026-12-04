@@ -181,9 +181,11 @@ export const dayThree = () =>
 			});
 
 			it("should never find fewer squares than part one", () => {
-				[["#...#", ".....", ".....", ".....", "#...#"], [".##..", ".##.#", ".....", "#.##.", "..##."], input].forEach((inp) => {
-					expect(countAllSquares(inp)).toBeGreaterThanOrEqual(countSquares(inp));
-				});
+				[["#...#", ".....", ".....", ".....", "#...#"], [".##..", ".##.#", ".....", "#.##.", "..##."], input].forEach(
+					(inp) => {
+						expect(countAllSquares(inp)).toBeGreaterThanOrEqual(countSquares(inp));
+					}
+				);
 			});
 		});
 	});
